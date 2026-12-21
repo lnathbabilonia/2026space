@@ -1,0 +1,304 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Quicksand:wght@500;600;700&display=swap");
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Quicksand", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #3d2c2e;
+  display: block;
+}
+
+.page-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Header with no line or border */
+.top-bar {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 18px 24px;
+  display: flex;
+  justify-content: flex-start;
+  border: none;
+  border-bottom: none;
+  background: transparent;
+}
+
+.brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(253, 248, 240, 0.88);
+  backdrop-filter: blur(6px);
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #8f2d2d;
+  border: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.brand-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f2b705;
+  box-shadow: 0 0 8px #f2b705;
+}
+
+/* Pushes the Gate + Password Card down to the road entrance */
+.main-content {
+  position: fixed;
+  bottom: 40px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+}
+
+.road-station {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.road-station.opening {
+  transform: scale(1.03);
+}
+
+/* Little Gate Scene */
+.gate-scene {
+  position: relative;
+  width: 118px;
+  height: 68px;
+  margin-bottom: -10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 500px;
+  z-index: 2;
+}
+
+.gate-glow {
+  position: absolute;
+  width: 78px;
+  height: 54px;
+  background: radial-gradient(circle, rgba(247, 213, 96, 0.85) 0%, transparent 70%);
+  border-radius: 50%;
+  opacity: 0.65;
+  animation: pulseGlow 2.6s ease-in-out infinite;
+}
+
+.gate-frame {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  z-index: 1;
+}
+
+.gate-door {
+  width: 48px;
+  height: 64px;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gate-left {
+  transform-origin: left center;
+}
+
+.gate-right {
+  transform-origin: right center;
+}
+
+.gate-left.open {
+  transform: rotateY(-115deg);
+}
+
+.gate-right.open {
+  transform: rotateY(115deg);
+}
+
+.gate-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.25));
+}
+
+/* Compact Password Card at the Entrance */
+.road-card {
+  width: 100%;
+  background: rgba(253, 248, 240, 0.93);
+  backdrop-filter: blur(8px);
+  border: 2.5px solid #e2cfb6;
+  border-radius: 20px;
+  padding: 15px 18px 14px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  box-shadow:
+    0 10px 22px rgba(24, 30, 28, 0.24),
+    0 3px 0 #cbb394;
+}
+
+.intro-text {
+  font-family: "Caveat", cursive;
+  font-size: 1.6rem;
+  color: #9e2f2f;
+  line-height: 1.05;
+}
+
+.input-label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #5c4638;
+}
+
+.input-row {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+}
+
+.input-row input {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 2px solid #d9c5ae;
+  background: #fffdf9;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #3d2c2e;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-row input:focus {
+  border-color: #a83232;
+  box-shadow: 0 0 0 3px rgba(168, 50, 50, 0.15);
+}
+
+.unlock-btn {
+  padding: 8px 15px;
+  border-radius: 12px;
+  border: none;
+  background: #a83232;
+  color: #fffdf9;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #782020;
+  transition: transform 0.15s, background-color 0.2s;
+}
+
+.unlock-btn:hover:not(:disabled) {
+  background: #bf3b3b;
+  transform: translateY(-1px);
+}
+
+.unlock-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #782020;
+}
+
+.clue-badge {
+  padding: 5px 12px;
+  border-radius: 10px;
+  background: #f5ebd8;
+  border: 1px dashed #c7a987;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #6b4f3a;
+}
+
+.clue-blank {
+  display: inline-block;
+  width: 54px;
+  border-bottom: 2px solid #9e2f2f;
+  margin: 0 4px;
+}
+
+.error-text {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #c0392b;
+}
+
+/* Floating Fireflies */
+.fireflies {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.firefly {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffe57f;
+  box-shadow: 0 0 12px 3px rgba(255, 229, 127, 0.85);
+  animation: floatFirefly 7s ease-in-out infinite;
+}
+
+.firefly:nth-child(1) { top: 20%; left: 22%; animation-delay: 0s; }
+.firefly:nth-child(2) { top: 58%; left: 14%; animation-delay: 1.4s; }
+.firefly:nth-child(3) { top: 28%; left: 78%; animation-delay: 2.2s; }
+.firefly:nth-child(4) { top: 65%; left: 84%; animation-delay: 0.8s; }
+.firefly:nth-child(5) { top: 14%; left: 54%; animation-delay: 3.1s; }
+.firefly:nth-child(6) { top: 78%; left: 32%; animation-delay: 1.9s; }
+
+/* Animations */
+@keyframes pulseGlow {
+  0%, 100% { transform: scale(0.95); opacity: 0.55; }
+  50% { transform: scale(1.1); opacity: 0.9; }
+}
+
+@keyframes floatFirefly {
+  0%, 100% { transform: translate(0, 0) scale(0.8); opacity: 0.3; }
+  50% { transform: translate(16px, -22px) scale(1.2); opacity: 1; }
+}
+
+.shake {
+  animation: shakeCard 0.4s ease-in-out;
+}
+
+@keyframes shakeCard {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  50% { transform: translateX(8px); }
+  75% { transform: translateX(-5px); }
+}

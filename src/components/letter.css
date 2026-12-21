@@ -1,0 +1,273 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Quicksand:wght@500;600;700&display=swap");
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.letter-wrapper {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  background-color: #f5ebd9;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  font-family: "Quicksand", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #2b241d;
+}
+
+/* Header */
+.letter-top-bar {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.letter-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(253, 248, 240, 0.92);
+  backdrop-filter: blur(6px);
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #8f2d2d;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.letter-brand-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f2b705;
+  box-shadow: 0 0 8px #f2b705;
+}
+
+.letter-back-btn {
+  background: rgba(253, 248, 240, 0.92);
+  backdrop-filter: blur(6px);
+  color: #8f2d2d;
+  border: 2px solid #e6d5c3;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.letter-back-btn:hover {
+  background: #a83232;
+  color: #ffffff;
+  border-color: #a83232;
+  transform: translateY(-1px);
+}
+
+/* Main Container */
+.letter-container {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 12px 24px 64px;
+}
+
+/* Stationery Paper Card */
+.letter-paper {
+  background: rgba(254, 250, 242, 0.94);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid #e6d7c1;
+  border-radius: 26px;
+  padding: 52px 56px 42px;
+  box-shadow: 0 18px 42px rgba(45, 32, 18, 0.16);
+  opacity: 0;
+  animation: popInLetter 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.letter-header {
+  text-align: center;
+  margin-bottom: 34px;
+}
+
+.letter-sub-header {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  color: #a83232;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.letter-title {
+  font-family: "Caveat", cursive;
+  font-size: 3.3rem;
+  font-weight: 700;
+  color: #1e2749;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.letter-date {
+  font-family: "Lora", Georgia, serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: #7c6a58;
+  margin-bottom: 18px;
+}
+
+.letter-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.letter-divider::before,
+.letter-divider::after {
+  content: "";
+  height: 1px;
+  width: 90px;
+  background: linear-gradient(90deg, transparent, #d4bfa4, transparent);
+}
+
+.wax-seal {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #a83232;
+  color: #fff8eb;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  box-shadow: 0 4px 10px rgba(168, 50, 50, 0.28);
+}
+
+/* Long-form Letter Body */
+.letter-body {
+  font-family: "Lora", Georgia, serif;
+  font-size: 1.08rem;
+  line-height: 1.95;
+  color: #2f2822;
+}
+
+.letter-salutation {
+  font-family: "Caveat", cursive;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #8f2d2d;
+  margin-bottom: 18px;
+}
+
+.letter-body p {
+  margin-bottom: 22px;
+}
+
+.letter-closing {
+  margin-top: 38px;
+  padding-top: 16px;
+  border-top: 1px dashed #e2d2bc;
+}
+
+.closing-phrase {
+  font-style: italic;
+  color: #5c4d3e;
+  margin-bottom: 4px !important;
+}
+
+.letter-signature {
+  font-family: "Caveat", cursive;
+  font-size: 2.3rem;
+  font-weight: 700;
+  color: #1e2749;
+  margin-bottom: 0 !important;
+}
+
+/* Footer */
+.letter-footer {
+  margin-top: 32px;
+  display: flex;
+  justify-content: center;
+}
+
+.scroll-top-btn {
+  background: transparent;
+  color: #8f2d2d;
+  border: 1.5px solid #dcc8ae;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-family: "Quicksand", sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.scroll-top-btn:hover {
+  background: #a83232;
+  color: #ffffff;
+  border-color: #a83232;
+}
+
+@keyframes popInLetter {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Mobile View */
+@media (max-width: 700px) {
+  .letter-wrapper {
+    background-attachment: scroll;
+  }
+
+  .letter-top-bar {
+    padding: 14px 16px;
+  }
+
+  .letter-brand-pill,
+  .letter-back-btn {
+    font-size: 0.85rem;
+    padding: 7px 14px;
+  }
+
+  .letter-container {
+    padding: 8px 14px 44px;
+  }
+
+  .letter-paper {
+    padding: 32px 22px 28px;
+    border-radius: 20px;
+  }
+
+  .letter-title {
+    font-size: 2.5rem;
+  }
+
+  .letter-body {
+    font-size: 1rem;
+    line-height: 1.85;
+  }
+}

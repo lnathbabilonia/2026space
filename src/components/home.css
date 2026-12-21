@@ -1,0 +1,266 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Quicksand:wght@400;500;600;700&display=swap");
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.home-wrapper {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  background-color: #f4eadc;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  font-family: "Quicksand", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #1e293b;
+}
+
+/* Header */
+.home-top-bar {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.home-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(253, 248, 240, 0.92);
+  backdrop-filter: blur(6px);
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #8f2d2d;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.home-brand-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f2b705;
+  box-shadow: 0 0 8px #f2b705;
+}
+
+.home-back-btn {
+  background: rgba(253, 248, 240, 0.92);
+  backdrop-filter: blur(6px);
+  color: #8f2d2d;
+  border: 2px solid #e6d5c3;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.home-back-btn:hover {
+  background: #a83232;
+  color: #ffffff;
+  border-color: #a83232;
+  transform: translateY(-1px);
+}
+
+/* Main Content */
+.home-main {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 24px 48px;
+}
+
+.home-card {
+  width: 100%;
+  max-width: 720px;
+  background: rgba(253, 251, 247, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(230, 220, 205, 0.85);
+  border-radius: 28px;
+  padding: 36px 34px;
+  text-align: center;
+  box-shadow: 0 16px 36px rgba(45, 35, 25, 0.14);
+  animation: fadeInHome 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.home-sub-header {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #a83232;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.home-title {
+  font-family: "Caveat", cursive;
+  font-size: 3.1rem;
+  font-weight: 600;
+  color: #1e2749;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.home-intro {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: #3a4f44;
+  max-width: 500px;
+  margin: 0 auto 28px;
+}
+
+/* 4 Room Doors Grid */
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.room-door-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 6px;
+  padding: 18px 20px;
+  background: rgba(255, 253, 249, 0.94);
+  border: 2px solid #e6d5c3;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: inherit;
+  color: #1e2749;
+  box-shadow: 0 6px 16px rgba(45, 35, 25, 0.06);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.room-door-btn:hover {
+  transform: translateY(-3px);
+  border-color: #a83232;
+  background: #ffffff;
+  box-shadow: 0 10px 22px rgba(168, 50, 50, 0.12);
+}
+
+.room-door-btn.active {
+  border-color: #a83232;
+  background: #fff9f2;
+}
+
+.door-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #a83232;
+  background: #f8ece3;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.door-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.door-icon {
+  font-size: 1.35rem;
+}
+
+.door-name {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: #1e2749;
+}
+
+.door-subtitle {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #556b5e;
+  line-height: 1.4;
+}
+
+.room-status-note {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #8f2d2d;
+  background: rgba(248, 236, 227, 0.85);
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+}
+
+/* Mobile View */
+@media (max-width: 700px) {
+  .home-top-bar {
+    padding: 14px 16px;
+  }
+
+  .home-brand-pill,
+  .home-back-btn {
+    font-size: 0.85rem;
+    padding: 7px 14px;
+  }
+
+  .home-main {
+    padding: 12px 16px 36px;
+  }
+
+  .home-card {
+    padding: 26px 18px;
+    border-radius: 22px;
+  }
+
+  .home-title {
+    font-size: 2.4rem;
+  }
+
+  .home-intro {
+    font-size: 0.94rem;
+    margin-bottom: 20px;
+  }
+
+  .rooms-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .room-door-btn {
+    padding: 14px 16px;
+    border-radius: 16px;
+  }
+}
+
+@keyframes fadeInHome {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
